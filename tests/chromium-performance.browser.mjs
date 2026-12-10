@@ -49,6 +49,30 @@ try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
+  if (process.argv.includes('--fixture-api')) {
+    // Keep route/enquiry regressions testable without a live catalogue or CORS changes.
+    const category = { productMainCategoryId: 'fixture-main', name: 'Cocopeat' };
+    const subcategory = { productSubCategoryId: 'fixture-sub', name: 'Blocks', productMainCategory: category };
+    const product = { productId: 'fixture-product', name: 'Cocopeat block', shortDescription: 'Catalogue fixture',
+      longDescription: 'Fixture product details', price: 100, minimumQuantity: 10,
+      productSubCategory: subcategory, primaryImageUrl: '/images/cocopeat-process-blocks.webp', additionalImageUrls: [] };
+    const origin = new URL(process.env.TEST_URL || 'http://127.0.0.1:5174').origin;
+    events.set('Fetch.requestPaused', async ({ requestId, request }) => {
+      const path = new URL(request.url).pathname;
+      const data = path.endsWith('/main-category') ? [category]
+        : path.includes('sub-category') ? { content: [subcategory], totalCount: 1, totalPages: 1 }
+        : path.endsWith('/all') ? { content: [product], totalCount: 1, totalPages: 1 } : product;
+      await send('Fetch.fulfillRequest', { requestId, responseCode: 200,
+        responseHeaders: [
+          { name: 'Content-Type', value: 'application/json' },
+          { name: 'Access-Control-Allow-Origin', value: origin },
+          { name: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS' },
+          { name: 'Access-Control-Allow-Headers', value: 'content-type' },
+        ], body: Buffer.from(JSON.stringify({ success: true, data })).toString('base64'),
+      }, sessionId);
+    });
+    await send('Fetch.enable', { patterns: [{ urlPattern: '*://*/api/v1/products/*' }] }, sessionId);
+  }
   const evaluate = async (expression) => {
     const result = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
     if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
@@ -60,6 +84,36 @@ try {
   await send('Page.navigate', { url: process.env.TEST_URL || 'http://127.0.0.1:5174' }, sessionId);
   const result = JSON.parse(await evaluate(process.argv.includes('--glass-audit') ? `(${glassScenario})(${width}, ${process.argv.includes('--navigation-theme')})` : `(${homeScenario})(${width}, ${process.argv.includes('--scroll-only')})`));
   if (!process.argv.includes('--glass-audit')) assert.equal(result.overflow, false, 'Horizontal overflow');
+  if (process.argv.includes('--fixture-api') && !process.argv.includes('--glass-audit')) {
+    assert.equal(result.products, 1, 'Fixture catalogue must render a product');
+    result.directRoutes = [];
+    for (const [path, selector] of [
+      ['/products/fixture-product', '.product-detail-page'],
+      ['/cocopeat-specs?q=fixture', '#cocopeat-expertise'],
+      ['/contact', '.contact-rich'],
+    ]) {
+      await send('Page.navigate', { url: new URL(path, process.env.TEST_URL || 'http://127.0.0.1:5174').href }, sessionId);
+      const page = await evaluate(`(async () => {
+        const deadline = performance.now() + 8000;
+        while (!document.querySelector(${JSON.stringify(selector)})) {
+          if (performance.now() > deadline) throw new Error('Direct route failed');
+          await new Promise(requestAnimationFrame);
+        }
+        for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+        return { path: location.pathname, hash: location.hash, search: location.search,
+          mainCount: document.querySelectorAll('main').length,
+          overflow: document.documentElement.scrollWidth > innerWidth };
+      })()`);
+      assert.equal(page.mainCount, 1, 'Resolved route must have one main landmark');
+      assert.equal(page.overflow, false, 'Direct route horizontal overflow');
+      if (path.startsWith('/cocopeat-specs')) {
+        assert.equal(page.path, '/about');
+        assert.equal(page.hash, '#cocopeat-expertise');
+        assert.equal(page.search, '?q=fixture');
+      }
+      result.directRoutes.push(page);
+    }
+  }
   console.log(JSON.stringify({ browser: process.env.CHROME_PATH || 'Chrome', width, ...result }));
   if (process.argv.includes('--screenshots')) {
     await evaluate('window.scrollTo({top: 0, behavior: "instant"})');

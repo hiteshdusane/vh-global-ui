@@ -1,6 +1,7 @@
 .git
 node_modules
 dist
+outputs
 .env
 .env.*
 !.env.production
@@ -12,4 +13,5 @@ dist
 .vscode
 docs
 tests
+scripts
 integrations
