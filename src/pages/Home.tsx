@@ -99,7 +99,7 @@ export default function Home() {
                 <Link to="/products" className="home-primary">Explore the collection <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></Link>
                 <Link to="/about#production-process" className="home-text-link">See how it’s made <span className="home-play-icon"><Play className="w-3 h-3" aria-hidden="true" /></span></Link>
               </div>
-              <div className="home-hero-footnote"><span className="home-origin-icon"><Globe2 className="w-5 h-5" aria-hidden="true" /></span><p>From Pune, India.<br /><strong>Open to a world of connections.</strong></p><a href="#home-collection" className="home-scroll-link" aria-label="Scroll to our product collection"><ArrowDown className="w-4 h-4" aria-hidden="true" /></a></div>
+              <div className="home-hero-footnote"><span className="home-origin-icon"><Globe2 className="w-5 h-5" aria-hidden="true" /></span><p>From Tranquility Annexe, Manjari Farms, Pune, Maharashtra, India.<br /><strong>Open to a world of connections.</strong></p><a href="#home-collection" className="home-scroll-link" aria-label="Scroll to our product collection"><ArrowDown className="w-4 h-4" aria-hidden="true" /></a></div>
             </motion.div>
             <div className="home-hero-visual" onPointerMove={tiltEnabled ? moveImage : undefined} onPointerLeave={tiltEnabled ? resetImage : undefined}>
               <div className="home-orbit home-orbit-one" aria-hidden="true" /><div className="home-orbit home-orbit-two" aria-hidden="true" />

@@ -49,7 +49,7 @@ export default function About() {
             <span className="section-label">Who we are</span>
             <h2 id="company-story-heading" className="text-2xl sm:text-3xl font-bold mb-5">A connection between producers and buyers.</h2>
             <div className="space-y-4 text-gray-500 leading-relaxed">
-              <p>Based in Pune, India, VHN Global focuses on coconut-based growing media and natural coir products for buyers worldwide.</p>
+              <p>Based in Tranquility Annexe, Manjari Farms, Pune, Maharashtra, India, VHN Global focuses on coconut-based growing media and natural coir products for buyers worldwide.</p>
               <p>We work with buyers to understand what they need, whether that means cocopeat and coco chips for growing applications or coir ropes for their supply requirements.</p>
               <p>Every enquiry starts with your requirements. Product selection, availability, packaging, and shipment details are discussed for your quantity, application, and destination.</p>
             </div>
@@ -59,7 +59,7 @@ export default function About() {
             <span className="section-label">Our purpose</span>
             <h2 id="company-mission-heading" className="text-2xl sm:text-3xl font-bold mb-5">Make cocopeat and coir sourcing more straightforward.</h2>
             <p className="text-gray-500 leading-relaxed">Our aim is to connect buyers with products that suit their markets and growing needs, supported by clear communication from the first enquiry.</p>
-            <p className="company-location mt-6"><span aria-hidden="true" />Pune, India | Serving buyers worldwide</p>
+            <p className="company-location mt-6"><span aria-hidden="true" />Tranquility Annexe, Manjari Farms, Pune, Maharashtra, India | Serving buyers worldwide</p>
           </aside>
         </section>
 
