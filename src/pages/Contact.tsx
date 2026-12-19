@@ -75,7 +75,7 @@ export default function Contact() {
       <div className="contact-rich-container">
         <motion.section {...reveal} className="contact-intro" aria-labelledby="contact-heading">
           <div><span className="section-label">A connection worth making</span><h1 id="contact-heading">Good things start<br /><span>with a conversation.</span></h1><p className="contact-rich-lead">Your next growing idea. A product question. A new partnership.<br className="hidden sm:block" /> Let’s find the right starting point, together.</p></div>
-          <div className="contact-intro-note"><span className="contact-world-icon"><Globe2 className="w-5 h-5" aria-hidden="true" /></span><p>From Tranquility Annexe, Manjari Farms, Pune, Maharashtra, India.<br /><strong>Connected to your world.</strong></p><a href="#enquiry-form" className="contact-jump" aria-label="Go to the enquiry form"><ArrowDown className="w-4 h-4" aria-hidden="true" /></a></div>
+          <div className="contact-intro-note"><span className="contact-world-icon"><Globe2 className="w-5 h-5" aria-hidden="true" /></span><p>From India to your market.<br /><strong>Let’s grow new possibilities together.</strong></p><a href="#enquiry-form" className="contact-jump" aria-label="Go to the enquiry form"><ArrowDown className="w-4 h-4" aria-hidden="true" /></a></div>
         </motion.section>
 
         <div className="contact-grid">
