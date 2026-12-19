@@ -9,6 +9,7 @@ import { MotionConfig } from 'framer-motion';
 import Analytics from './components/Analytics';
 import GlassEffects from './components/GlassEffects';
 import LoadingSpinner from './components/LoadingSpinner';
+import { siteTheme } from './theme';
 
 // Keep the homepage eager; fetch other pages and their CSS only when visited.
 // Include PageLayout in each resolved module so its reveal/hash effects run
@@ -30,7 +31,7 @@ function App() {
         <Analytics />
         <MotionConfig reducedMotion="user">
         <div className="site-shell min-h-screen">
-          <GlassEffects />
+          {siteTheme === 'frosted-glass' && <GlassEffects />}
           <Header />
           <Suspense fallback={<main id="main-content" className="page-content" aria-busy="true"><LoadingSpinner /></main>}>
           <Routes>

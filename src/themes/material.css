@@ -1,0 +1,274 @@
+/* Opt-in only. Existing glass styles and the Firefox glass fallback are retained.
+   Unlayered root selectors also outrank CSS loaded with lazy routes. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) {
+  color-scheme: light;
+  --color-ink: var(--md-sys-color-on-surface);
+  --color-muted: var(--md-sys-color-on-surface-variant);
+  --color-brand: var(--md-sys-color-primary);
+  --color-earth: var(--md-sys-color-tertiary);
+  --glass-surface: var(--md-sys-color-surface-container-low);
+  --glass-border: var(--md-sys-color-outline-variant);
+  --glass-shadow: var(--theme-elevation);
+  --site-chrome-surface: var(--md-sys-color-surface-container);
+  --site-chrome-flat: var(--md-sys-color-surface-container);
+  --site-chrome-ink: var(--md-sys-color-on-surface);
+  --site-chrome-accent: var(--md-sys-color-primary);
+  --site-chrome-glow: none;
+  --theme-elevation: 0 6px 20px -12px color-mix(in srgb, var(--color-brand) 28%, transparent);
+  --theme-elevation-raised: 0 18px 38px -20px color-mix(in srgb, var(--color-brand) 38%, transparent);
+  --theme-shape: 28px;
+  --theme-shape-feature: 40px 16px 40px 16px;
+  --theme-spatial: cubic-bezier(.2, .85, .25, 1.2);
+  background: var(--md-sys-color-surface);
+  color: var(--color-ink);
+}
+
+:root[data-theme="tonal-spot"] {
+  --theme-shape: 24px;
+  --theme-shape-feature: 28px;
+  --theme-spatial: cubic-bezier(.2, 0, 0, 1);
+}
+
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell {
+  background: var(--md-sys-color-surface);
+  color: var(--color-ink);
+}
+
+/* Material surfaces are opaque tonal containers, rather than stacked glass. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *,
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *::before,
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-page, .company-page, .catalog-page, .catalog-rich, .contact-page, .contact-rich, .product-detail-page) {
+  --home-green: var(--color-brand);
+  --home-muted: var(--color-muted);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.glass-panel, .feature-card, .sourcing-card, .home-image-frame, .home-story-glass, .home-benefit-card, .home-collection-toolbar, .home-collection-message, .catalog-hero, .catalog-discovery, .catalog-guidance, .contact-form-panel, .contact-story-shell, .contact-next-card, .contact-faq :where(details), .production-explorer) {
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--theme-shape);
+  box-shadow: var(--theme-elevation);
+}
+
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(h1, h2, h3, h4, .collection-card h3 a, .product-menu-heading h2, .product-collection-title h3) { color: var(--color-ink); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.section-label, .product-eyebrow, .production-stage-label, .home-text-link, .company-text-link, .product-category-link, .catalog-reset, .catalog-help-action, .product-breadcrumb a) { color: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-topline, .home-hero-description, .home-hero-footnote p, .home-material-strip, .home-material-strip > span, .home-material-strip strong, .home-material-strip > div > span, .home-result-count, .home-benefit-number, .home-story-copy > p, .home-contact-copy > p, .catalog-hero-copy > p, .catalog-filter-summary, .catalog-results-toolbar p, .collection-card-body > p, .contact-intro > p, .contact-next-card p, .production-description, .product-description p, .text-gray-500, .text-gray-600) { color: var(--color-muted); }
+
+/* A broad type scale and color emphasis establish the expressive hierarchy. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-hero h1, .catalog-hero h1, .contact-intro h1) { font-weight: 750; letter-spacing: -.055em; }
+:root[data-theme="material-expressive"] .site-shell .home-hero h1 { font-size: clamp(3.2rem, 6.3vw, 5.8rem); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-hero h1 > span, .home-section-heading h2 span, .home-story h2 span, .home-contact h2 span, .catalog-hero h1 span, .contact-intro h1 span) { color: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-section-heading h2, .home-story h2, .home-contact h2) { font-weight: 700; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-hero-intro, .home-hero-footnote strong) { color: var(--color-ink); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-eyebrow, .sourcing-pill, .collection-card-category, .product-category-badge, .contact-intro-note) {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* Pill actions, visible state layers, and generous targets. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.btn-primary, .home-primary, .header-bar > .btn-primary, .product-enquiry-button),
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .modal-backdrop .btn-primary {
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: var(--theme-elevation);
+  transition: transform 350ms var(--theme-spatial), border-radius 350ms var(--theme-spatial), box-shadow 200ms, background 200ms;
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.btn-secondary, .home-play-icon, .home-scroll-link, .production-arrow, .catalog-sort-button, .catalog-pagination button, .catalog-views button, .mobile-menu-toggle, .mobile-toggle-icon) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: none;
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-category-picker, .home-scene-selector, .catalog-main-filters, .catalog-sub-filters, .contact-topic-picker) button {
+  color: var(--color-muted);
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: 999px;
+  min-height: 44px;
+  box-shadow: none;
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-category-picker, .home-scene-selector, .catalog-main-filters, .catalog-sub-filters, .contact-topic-picker, .catalog-views) button[aria-pressed="true"],
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.production-step-button[aria-pressed="true"], .product-category-link[aria-current="true"]) {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--color-brand);
+  box-shadow: none;
+}
+
+/* Chrome and navigation share the same Material role palette. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .rich-header {
+  --nav-ink: var(--color-ink);
+  --nav-muted: var(--color-muted);
+  --nav-accent: var(--color-brand);
+  --nav-edge: var(--md-sys-color-outline-variant);
+  --nav-panel: var(--md-sys-color-surface-container-high);
+  --nav-row: var(--md-sys-color-surface-container);
+  --nav-selected: var(--md-sys-color-primary-container);
+  --nav-hover: var(--md-sys-color-secondary-container);
+  --nav-highlight: var(--md-sys-color-surface);
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .rich-header :is(.header-bar, .rich-mobile-menu, .product-mega-menu) {
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+  box-shadow: var(--theme-elevation);
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .rich-header :is(.mobile-menu-link, .product-collection-card, .mobile-menu-invitation, .product-menu-footer) { background: var(--md-sys-color-surface-container-low); border-color: var(--nav-edge); box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .rich-header :is(.nav-link[aria-current="page"], .mobile-menu-link[aria-current="page"]) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: 999px; box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .rich-header :is(.mobile-menu-link-icon, .product-collection-icon, .product-menu-explore > span) { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; box-shadow: none; }
+
+/* The hero combines a sculpted image frame, tonal badges, and orbit accents. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-image-frame { background: var(--md-sys-color-primary-container); border-color: transparent; border-radius: var(--theme-shape-feature); padding: 14px; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-hero-photo { border-radius: var(--theme-shape-feature); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-image-caption, .home-story-image-label, .home-floating-note, .catalog-hero-image-label, .contact-story-caption, .contact-story-stamp) { background: var(--md-sys-color-surface-container-low); color: var(--color-ink); border-color: var(--md-sys-color-outline-variant); box-shadow: var(--theme-elevation); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-image-caption > div > span, .home-caption-index, .home-floating-note small, .home-scene-selector button > span:first-child) { color: var(--color-muted); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-floating-leaf, .home-floating-spec) { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); border-radius: 24px 8px 24px 8px; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-caption-icon, .home-origin-icon, .home-benefit-icon, .feature-icon, .specs-heading-icon, .production-detail-icon, .catalog-guidance-icon, .home-floating-leaf > span) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border: 0; box-shadow: none; border-radius: 18px 18px 8px 18px; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-orbit, .home-material-strip, .home-hero-footnote, .home-journey-stops::before) { border-color: var(--md-sys-color-outline-variant); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-status-dot, .home-benefit-line, .production-progress > span) { background: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-scene-selector button[aria-pressed="true"] .home-scene-dot { background: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-benefit-card:nth-child(2) { background: var(--md-sys-color-secondary-container); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-benefit-card:nth-child(3) { background: var(--md-sys-color-tertiary-container); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-benefit-card:nth-child(2) :is(h3, p) { color: var(--md-sys-color-on-secondary-container); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-benefit-card:nth-child(3) :is(h3, p) { color: var(--md-sys-color-on-tertiary-container); }
+
+/* Catalog, company details, forms, and body-portaled enquiry dialogs. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.catalog-search, input, select, textarea, .frosted-select-trigger),
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .modal-backdrop :is(input, select, textarea) { background: var(--md-sys-color-surface-container-high); color: var(--color-ink); border-color: var(--md-sys-color-outline); border-radius: 16px; box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) :is(input, textarea)::placeholder { color: var(--color-muted); opacity: 1; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) :is(input, select, textarea):focus { border-color: var(--color-brand); box-shadow: 0 0 0 2px var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell .frosted-select-menu, .product-enquiry-dialog, .production-preview) { background: var(--md-sys-color-surface-container-low); color: var(--color-ink); border-color: var(--md-sys-color-outline-variant); border-radius: var(--theme-shape); box-shadow: var(--theme-elevation-raised); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.product-enquiry-dialog h2, .product-enquiry-dialog h3, .product-enquiry-dialog label) { color: var(--color-ink); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.product-enquiry-dialog p, .product-enquiry-dialog .text-gray-500) { color: var(--color-muted); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.collection-card-category, .collection-card-actions button, .collection-card-arrow, .specs-table thead th, .production-outcome, .product-copy-heading, .product-spec-chip, .company-mission) { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.collection-card-actions a, .production-step-title, .production-outcome p, .specs-table tbody td, .home-journey-stops li, .contact-faq summary) { color: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.specs-table tbody tr:nth-child(even), .production-step-button) { background: var(--md-sys-color-surface-container); border-color: var(--md-sys-color-outline-variant); box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.feature-section::before, .home-ambient-sage, .production-glow-green) { background: radial-gradient(ellipse, var(--md-sys-color-primary-container), transparent 70%); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-ambient-sand, .production-glow-gold) { background: radial-gradient(ellipse, var(--md-sys-color-tertiary-container), transparent 70%); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-product-skeleton, .catalog-loading-card) { background: var(--md-sys-color-surface-container); border-color: transparent; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-product-skeleton > span { background: var(--md-sys-color-surface-container-high); }
+
+/* Inverse surfaces provide a deliberate final call to action. */
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-contact-glass, .glass-dark, .footer-invitation) { background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); border-color: transparent; border-radius: var(--theme-shape-feature); box-shadow: var(--theme-elevation-raised); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-contact-glass, .glass-dark, .footer-invitation) :is(h2, h3, p, .section-label, .home-contact-points, .home-contact-points > span) { color: var(--md-sys-color-inverse-on-surface); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-contact h2 span, .footer-invitation-title span, .home-contact-orbit) { color: var(--md-sys-color-inverse-primary); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.home-contact-button, .footer-conversation) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: transparent; border-radius: var(--theme-shape-feature); box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .site-footer.footer-rich { --color-muted: var(--md-sys-color-on-surface-variant); background: var(--md-sys-color-surface-container); border-color: var(--md-sys-color-outline-variant); box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .footer-rich :is(a, p, .footer-brand-copy, .footer-description, .footer-link, .footer-contact-value, .footer-bottom) { color: var(--color-muted); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .footer-rich .footer-invitation p { color: var(--md-sys-color-inverse-on-surface); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .footer-rich .footer-invitation h2 > span { color: var(--md-sys-color-inverse-primary); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .footer-rich .footer-conversation { color: var(--md-sys-color-on-primary-container); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .footer-rich :is(.footer-nav-panel, .footer-contact-link, .footer-origin, .footer-process-link) { background: var(--md-sys-color-surface-container-low); color: var(--color-muted); border-color: var(--md-sys-color-outline-variant); box-shadow: none; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.footer-conversation-arrow, .footer-process-icon, .footer-contact-icon, .contact-world-icon, .contact-send-icon, .contact-jump, .product-icon-button) {
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; box-shadow: none;
+}
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .modal-backdrop .product-icon-button { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .contact-rich .contact-form-bottom button { background: var(--color-brand); color: var(--md-sys-color-on-primary); border-color: transparent; border-radius: 999px; box-shadow: var(--theme-elevation); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.contact-small-label, .contact-rich-lead, .contact-intro-note p, .contact-intro-note strong, .contact-topic-label, .contact-field-label, .contact-faq p, .contact-next-card small, .contact-form-bottom p, .footer-muted, .footer-brand-tagline, .footer-label, .footer-contact-label) { color: var(--color-muted); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.frosted-select-option[aria-selected="true"], .frosted-select-option[data-active="true"]) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: var(--color-brand); }
+:root[data-theme="material-expressive"] .site-shell .home-hero {
+  background: radial-gradient(ellipse at 90% 20%, var(--md-sys-color-primary-container), transparent 55%), radial-gradient(ellipse at 0% 85%, var(--md-sys-color-tertiary-container), transparent 48%);
+}
+:root[data-theme="material-expressive"] .site-shell .home-benefit-card { border-radius: var(--theme-shape-feature); }
+:root[data-theme="tonal-spot"] .site-shell :is(.home-floating-note, .home-caption-icon, .home-origin-icon, .home-benefit-icon) { border-radius: 20px; }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-contact-orbit { opacity: .12; }
+
+/* Expressive depth uses tonal lighting and local effects without live blur. */
+:root[data-theme="material-expressive"] {
+  --theme-elevation: 0 3px 7px -4px rgb(34 52 54 / .16), 0 16px 36px -24px rgb(49 94 98 / .38);
+  --theme-elevation-raised: 0 8px 18px -10px rgb(34 52 54 / .22), 0 30px 60px -30px rgb(49 94 98 / .45);
+}
+:root[data-theme="material-expressive"] .site-shell .home-hero {
+  background: radial-gradient(ellipse at 92% 15%, #c9e1df, transparent 52%), radial-gradient(ellipse at 0% 80%, #dfebee, transparent 48%), var(--md-sys-color-surface);
+}
+:root[data-theme="material-expressive"] .site-shell .home-image-frame {
+  border: 1px solid transparent;
+  background: linear-gradient(145deg, #edf6f3, #c5dcda 65%, #d8e7e4) padding-box, linear-gradient(135deg, #ffffff, #8fb8b5 55%, #e6f2ee) border-box;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 32px 72px -38px rgb(34 77 80 / .5);
+}
+:root[data-theme="material-expressive"] .site-shell :is(.home-story-glass, .catalog-hero, .contact-form-panel) {
+  background: radial-gradient(ellipse at 0 0, #ffffff, transparent 65%), var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 1px 0 #ffffff, var(--theme-elevation);
+}
+:root[data-theme="material-expressive"] .site-shell :is(.home-image-caption, .home-floating-note) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 12px 28px -18px rgb(34 77 80 / .45);
+}
+:root[data-theme="material-expressive"] .site-shell .home-orbit-one { border: 1px solid rgb(49 94 98 / .25); }
+:root[data-theme="material-expressive"] .site-shell .home-orbit-two { border: 1px dashed rgb(49 94 98 / .18); }
+:root[data-theme="material-expressive"] .site-shell :is(.home-contact-glass, .footer-invitation) {
+  background: radial-gradient(ellipse at 90% 0%, #365d5f, transparent 70%), linear-gradient(135deg, #223436, #203b3d);
+  box-shadow: inset 0 1px 0 rgb(178 215 212 / .25), var(--theme-elevation-raised);
+}
+:root[data-theme="material-expressive"] .site-shell :is(.home-primary, .btn-primary):not(:disabled) {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #3c6b6e, #294f53);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 10px 22px -12px rgb(34 77 80 / .55);
+}
+:root[data-theme="material-expressive"] .site-shell :is(.home-primary, .btn-primary)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / .2) 50%, transparent 75%);
+  transform: translateX(-110%);
+}
+
+/* The Expressive variant gets stronger spatial effects; Tonal Spot stays calm. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.glass-card, .home-benefit-card, .contact-next-card, .home-image-frame) { transition: box-shadow 250ms, border-radius 450ms var(--theme-spatial), background 250ms; }
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell :is(.glass-card, .home-benefit-card, .contact-next-card):hover { box-shadow: var(--theme-elevation-raised); border-color: var(--color-brand); }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-primary, .btn-primary):hover { transform: translateY(-3px) scale(1.03); border-radius: 18px; box-shadow: var(--theme-elevation-raised); background: color-mix(in srgb, var(--color-brand), black 8%); }
+  :root[data-theme="material-expressive"] .site-shell .home-image-frame:hover { border-radius: 24px 48px 24px 48px; box-shadow: var(--theme-elevation-raised); }
+  :root[data-theme="material-expressive"] .site-shell .home-benefit-card:hover { border-radius: 40px 16px 40px 16px; }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-primary, .btn-primary):is(:hover, :focus-visible)::after { animation: material-action-sheen 750ms ease-out both; }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-primary, .home-text-link, .home-contact-button, .footer-conversation) svg { transition: transform 400ms var(--theme-spatial); }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-primary, .home-text-link, .home-contact-button, .footer-conversation):hover svg { transform: translate(3px, -3px); }
+  :root[data-theme="material-expressive"] .site-shell .home-benefit-icon { transition: border-radius 450ms var(--theme-spatial), transform 450ms var(--theme-spatial); }
+  :root[data-theme="material-expressive"] .site-shell .home-benefit-card:hover .home-benefit-icon { transform: rotate(-8deg) scale(1.1); border-radius: 50%; }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-orbit-one, .home-orbit-two) { transition: transform 900ms var(--theme-spatial); }
+  :root[data-theme="material-expressive"] .site-shell .home-hero-visual:hover .home-orbit-one { transform: rotate(-30deg) scale(1.06, .94); }
+  :root[data-theme="material-expressive"] .site-shell .home-hero-visual:hover .home-orbit-two { transform: rotate(32deg) scale(.94, 1.06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="material-expressive"] .site-shell :is(.home-primary, .btn-primary):not(:disabled):active { transform: scale(.97); }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-scene-selector, .home-category-picker, .contact-topic-picker) button { transition: border-radius 350ms var(--theme-spatial), background 180ms, color 180ms; }
+  :root[data-theme="material-expressive"] .site-shell :is(.home-scene-selector, .home-category-picker, .contact-topic-picker) button[aria-pressed="true"] { border-radius: 16px; }
+}
+
+@keyframes material-action-sheen {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :focus-visible { outline-color: var(--color-brand); }
+:root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) ::selection { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+
+@media (max-width: 640px) {
+  :root[data-theme="material-expressive"] .site-shell .home-hero h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) .site-shell .home-image-frame { padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *,
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *::before,
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :is(.site-shell, .modal-backdrop) *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) { scroll-behavior: auto; }
+}
+
+@media (forced-colors: active) {
+  :root:is([data-theme="material-expressive"], [data-theme="tonal-spot"]) :focus-visible { outline: 3px solid Highlight; }
+}

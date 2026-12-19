@@ -53,6 +53,32 @@ A modern, fully-featured e-commerce website for VHN Global aquascaping products 
 
 ## Getting Started
 
+### Deployment theme
+
+Set `VITE_SITE_THEME` in your hosting provider's build environment (or in
+`.env.production` locally), then run `npm run build` and deploy the resulting
+`dist` directory. Vite embeds this setting at build time; changing it requires
+a rebuild, not just restarting the static server.
+
+| Value | Appearance |
+| --- | --- |
+| `frosted-glass` | Existing frosted glass design, unchanged; the default |
+| `material-expressive` | Deep Teal & Mist palette, bold type, sculpted containers, layered highlights, elevated hover states, button sheen and shape morphs |
+| `tonal-spot` | Graphite & Pearl palette, softer accents, uniform rounded containers and restrained transitions |
+
+```dotenv
+VITE_SITE_THEME=material-expressive
+```
+
+Missing or unknown values fall back to `frosted-glass`. All themes use the same
+pages, forms and navigation. The selected palettes use explicit Material semantic
+color roles in light mode to preserve their deep teal, mist, graphite and pearl colors.
+The palettes are defined in `src/theme.ts`; shared component styling and theme
+differences live in `src/themes/material.css`. The setting is applied before
+React renders and inherited by dialogs portaled to the document body.
+Motion respects the visitor's reduced-motion preference. Firefox keeps its
+existing performance safeguards (no backdrop filters or expensive shadows).
+
 ### Prerequisites
 - Node.js 18+ 
 - Backend API server running on `http://localhost:8080`
